@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controlauto | Painel de Agente Backoffice</title>
+    
+    <!-- Lucide Icons para aspeto moderno e limpo -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+        
+        :root {
+            --primary: #f05a1f; /* Laranja Oficial Controlauto */
+            --primary-hover: #d14210;
+            --primary-light: #fff3eb;
+            --bg-body: #f8fafc;
+            --white: #ffffff;
+            --slate-50: #f8fafc;
+            --slate-100: #e2e8f0;
+            --slate-200: #cbd5e1;
+            --slate-500: #64748b;
+            --slate-700: #334155;
+            --slate-900: #0f172a;
+            --dark-gray: #111115; /* Escuros modernos */
+            --green: #10b981;
+            --green-light: #ecfdf5;
+            --red: #ef4444;
+            --red-light: #fef2f2;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 10px 15px -3px rgba(240, 90, 31, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        /* --- RESET & SCROLLBAR --- */
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-body);
+            color: var(--slate-900);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Scrollbar personalizado para painéis compactos de agente */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--slate-200);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--slate-400);
+        }
+
+        /* --- SIDEBAR DO CLIENTE --- */
+        .sidebar {
+            width: 320px;
+            background: var(--white);
+            border-right: 1px solid var(--slate-100);
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            overflow-y: auto;
+            flex-shrink: 0;
+        }
+
+        .customer-header {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--slate-100);
+            padding-bottom: 16px;
+        }
+
+        .avatar {
+            width: 72px;
+            height: 72px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark-gray) 100%);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            font-size: 28px;
+            font-weight: 800;
+            box-shadow: 0 4px 10px rgba(240, 90, 31, 0.3);
+        }
+
+        .customer-name { 
+            font-size: 18px; 
+            font-weight: 900; 
+            margin: 0; 
+            color: var(--slate-900);
+        }
+        
+        .customer-email {
+            font-size: 11px;
+            color: var(--slate-500);
+            font-weight: 600;
+            margin-top: 2px;
+            word-break: break-all;
+        }
+
+        /* --- CAR CARD --- */
+        .vehicle-card {
+            background: var(--slate-50);
+            border: 1px solid var(--slate-100);
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 16px;
+        }
+
+        .plate-box {
+            display: inline-block;
+            border: 2px solid #000000;
+            border-radius: 4px;
+            padding: 2px 8px;
+            font-family: monospace;
+            font-weight: 900;
+            font-size: 16px;
+            background: var(--white);
+            color: #000;
+            position: relative;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .plate-box::before {
+            content: "P";
+            position: absolute;
+            left: 0; top: 0; bottom: 0;
+            width: 6px;
+            background: #0033aa;
+            color: white;
+            font-size: 4px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 2px 0 0 2px;
+        }
+
+        .info-group { 
+            margin-bottom: 12px; 
+        }
+        
+        .info-label { 
+            font-size: 9px; 
+            font-weight: 800; 
+            color: var(--slate-400); 
+            text-transform: uppercase; 
+            letter-spacing: 0.05em; 
+            margin-bottom: 2px; 
+        }
+        
+        .info-value { 
+            font-size: 13px; 
+            font-weight: 600; 
+            color: var(--slate-700); 
+            line-height: 1.4;
+        }
+
+        .tag-container { 
+            display: flex; 
+            gap: 6px; 
+            flex-wrap: wrap; 
+            margin-top: 4px; 
+        }
+        
+        .tag { 
+            font-size: 10px; 
+            font-weight: 800; 
+            padding: 4px 8px; 
+            border-radius: 6px; 
+            background: var(--slate-100); 
+            color: var(--slate-700);
+        }
+        
+        .tag-active { 
+            background: var(--primary-light); 
+            color: var(--primary); 
+            border-color: #fca5a5;
+        }
+
+        .alert-urgent {
+            background: var(--red-light);
+            color: var(--red);
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid #fecaca;
+            font-size: 11px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+
+        /* --- MAIN CONTENT PANEL (Right) --- */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            padding: 24px;
+        }
+
+        .header-banner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(90deg, var(--dark-gray) 0%, #1e1e24 100%);
+            color: var(--white);
+            padding: 16px 24px;
+            border-radius: 16px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .banner-title {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .banner-title span {
+            color: var(--primary);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .section-title { 
+            font-size: 14px; 
+            font-weight: 900; 
+            margin: 0; 
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--slate-500);
+        }
+
+        /* --- INSPECTION LEDGER CARD --- */
+        .card {
+            background: var(--white);
+            border-radius: 16px;
+            border: 1px solid var(--slate-100);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
+
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            text-align: left; 
+        }
+        
+        th { 
+            background: var(--slate-50); 
+            padding: 12px 16px; 
+            font-size: 10px; 
+            font-weight: 800; 
+            color: var(--slate-500); 
+            text-transform: uppercase; 
+            border-bottom: 1px solid var(--slate-100);
+        }
+        
+        td { 
+            padding: 12px 16px; 
+            font-size: 13px; 
+            border-top: 1px solid var(--slate-100); 
+            color: var(--slate-700);
+        }
+
+        .status-approved { 
+            color: var(--green); 
+            font-weight: 700; 
+            display: flex; 
+            align-items: center; 
+            gap: 4px; 
+            font-size: 12px;
+        }
+
+        /* --- PRODUCT UPGRADES GRID --- */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border: 1px solid var(--slate-100);
+            border-radius: 16px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.2s;
+        }
+
+        .product-card:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .product-top-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .product-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-name { 
+            font-size: 13px; 
+            font-weight: 800; 
+            margin: 0; 
+            color: var(--slate-900);
+        }
+        
+        .product-price { 
+            font-size: 11px; 
+            color: var(--slate-500); 
+            font-weight: 600;
+        }
+
+        .btn-upgrade {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            transition: background 0.2s;
+        }
+
+        .btn-upgrade:hover { 
+            background: var(--primary-hover); 
+        }
+
+        /* --- AI ASSIST SALES PITCH PANEL --- */
+        .ai-assist {
+            background: var(--dark-gray);
+            color: var(--white);
+            padding: 20px;
+            border-radius: 16px;
+            margin-top: 24px;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .ai-assist-header { 
+            display: flex; 
+            align-items: center; 
+            gap: 8px; 
+            margin-bottom: 12px; 
+            font-weight: 800; 
+            font-size: 12px; 
+            color: var(--primary-light); 
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        #ai-output { 
+            font-size: 13px; 
+            font-style: italic; 
+            opacity: 0.95; 
+            line-height: 1.6; 
+            color: var(--slate-100);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <!-- SIDEBAR DO CLIENTE (Nuno Sarabando) -->
+    <aside class="sidebar">
+        <div class="customer-header">
+            <div class="avatar">NS</div>
+            <h2 class="customer-name">Nuno Sarabando</h2>
+            <div class="customer-email">nuno.sarabando@gmail.com</div>
+            <div class="loyalty-badge">
+                <i data-lucide="award" style="width: 12px; height: 12px;"></i> Condutor Seguro Gold
+            </div>
+        </div>
+
+        <!-- Alerta de Inspeção a Expirar -->
+        <div class="alert-urgent">
+            <i data-lucide="alert-triangle" style="width: 16px; height: 16px;"></i>
+            Inspeção expira brevemente! (19/08/2026)
+        </div>
+
+        <div class="info-group">
+            <div class="info-label">Contacto Móvel</div>
+            <div class="info-value">+351 966 865 588</div>
+        </div>
+
+        <div class="vehicle-card">
+            <div class="info-label">Viatura Registada</div>
+            <div class="info-value" style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+                <i data-lucide="car" style="width: 16px; height: 16px; color: var(--primary);"></i>
+                <strong>Audi S3</strong>
+            </div>
+            <div class="plate-box">AB 12 34</div>
+        </div>
+
+        <div class="info-group">
+            <div class="info-label">Historial de Centro</div>
+            <div class="info-value" style="display: flex; align-items: center; gap: 4px;">
+                <i data-lucide="map-pin" style="width: 14px; height: 14px; color: var(--slate-400);"></i>
+                Centro de Loures
+            </div>
+        </div>
+
+        <div class="info-group">
+            <div class="info-label">Próxima IPO Obrigatória</div>
+            <div class="info-value" style="color: var(--primary); font-weight: 800;">19 de Agosto 2026</div>
+        </div>
+
+        <div class="info-group" style="margin-top: auto; padding-top: 16px; border-top: 1px solid var(--slate-100);">
+            <div class="info-label">Estado de Documentos</div>
+            <div class="tag-container">
+                <span class="tag tag-active">DUA / Livrete</span>
+                <span class="tag tag-active">Ficha 2025</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="main-content">
+        
+        <!-- Header Banner -->
+        <div class="header-banner">
+            <div class="banner-title">
+                <i data-lucide="check-square"></i>
+                <span>Controlauto</span> // Backoffice Agent Portal
+            </div>
+            <div style="font-size: 11px; font-weight: 700; opacity: 0.8;">
+                UJET Session ID: 9028472
+            </div>
+        </div>
+
+        <div class="section-header">
+            <h3 class="section-title">Histórico de Inspeções (IPOs)</h3>
+        </div>
+
+        <!-- Tabela do Histórico de Inspeções -->
+        <div class="card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nº Ficha</th>
+                        <th>Tipo Inspeção</th>
+                        <th>Data Realização</th>
+                        <th>Centro</th>
+                        <th>Defeitos</th>
+                        <th>Resultado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>IPO/2025/30491</td>
+                        <td>Periódica Obrigatória</td>
+                        <td>19/08/2025</td>
+                        <td>Loures</td>
+                        <td>0 Defeitos</td>
+                        <td><div class="status-approved"><i data-lucide="check-circle" style="width: 14px; height: 14px;"></i> Aprovado</div></td>
+                    </tr>
+                    <tr>
+                        <td>IPO/2024/29841</td>
+                        <td>Periódica Obrigatória</td>
+                        <td>19/08/2024</td>
+                        <td>Loures</td>
+                        <td>1 Defeito (Leve)</td>
+                        <td><div class="status-approved"><i data-lucide="check-circle" style="width: 14px; height: 14px;"></i> Aprovado</div></td>
+                    </tr>
+                    <tr>
+                        <td>IPO/2023/18402</td>
+                        <td>Periódica Obrigatória</td>
+                        <td>19/08/2023</td>
+                        <td>Loures</td>
+                        <td>0 Defeitos</td>
+                        <td><div class="status-approved"><i data-lucide="check-circle" style="width: 14px; height: 14px;"></i> Aprovado</div></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section-header">
+            <h3 class="section-title">Ofertas e Upgrades de Serviço</h3>
+        </div>
+
+        <!-- Ofertas Disponíveis para o Agente propor -->
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-top-row">
+                    <div class="product-icon" style="background: var(--primary-light); color: var(--primary);"><i data-lucide="wrench"></i></div>
+                    <div>
+                        <h4 class="product-name">Check-up Facultativo</h4>
+                        <p class="product-price">37,47 € / Diagnóstico</p>
+                    </div>
+                </div>
+                <button class="btn-upgrade" onclick="generateSalesPitch('Check-up Facultativo Pre-IPO')">
+                    <i data-lucide="sparkles" style="width: 12px; height: 12px;"></i> Sugerir Diagnóstico
+                </button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-top-row">
+                    <div class="product-icon" style="background: var(--green-light); color: var(--green);"><i data-lucide="clock"></i></div>
+                    <div>
+                        <h4 class="product-name">Marcação Fast Lane</h4>
+                        <p class="product-price">Grátis / Reserva Online</p>
+                    </div>
+                </div>
+                <button class="btn-upgrade" onclick="generateSalesPitch('Marcação Sem Filas (Fast Lane)')">
+                    <i data-lucide="sparkles" style="width: 12px; height: 12px;"></i> Sugerir Prioridade
+                </button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-top-row">
+                    <div class="product-icon" style="background: #fef2f2; color: var(--red);"><i data-lucide="truck"></i></div>
+                    <div>
+                        <h4 class="product-name">Serviço de Valet</h4>
+                        <p class="product-price">+39,00 € / Recolha</p>
+                    </div>
+                </div>
+                <button class="btn-upgrade" onclick="generateSalesPitch('Serviço de Valet (Recolha do Veículo)')">
+                    <i data-lucide="sparkles" style="width: 12px; height: 12px;"></i> Sugerir Recolha
+                </button>
+            </div>
+        </div>
+
+        <!-- ASSISTENTE DE IA DE APOIO AO AGENTE (Sales pitch output) -->
+        <div id="ai-section" class="ai-assist hidden">
+            <div class="ai-assist-header">
+                <i data-lucide="bot" style="width:16px; height:16px;"></i> Assistente de Venda Co-Pilot // Controlauto IA
+            </div>
+            <div id="ai-output">
+                A analisar o histórico do veículo e a preparar o argumento ideal...
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // Inicializar os ícones Lucide
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+
+        // Configuração da API Gemini
+        const apiKey = ""; 
+        const API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent";
+
+        async function generateSalesPitch(upgradeName) {
+            const aiSection = document.getElementById('ai-section');
+            const aiOutput = document.getElementById('ai-output');
+            
+            aiSection.classList.remove('hidden');
+            aiOutput.innerHTML = `A estruturar a melhor abordagem para o cliente <strong>Nuno Sarabando</strong> sobre o serviço <strong>${upgradeName}</strong>...`;
+            
+            // Prompt detalhado e contextualizado com o Audi S3 e a data limite de IPO
+            const prompt = `Cria um argumento de venda extremamente curto (máximo de 2 frases) para um agente humano de apoio ao cliente ler diretamente ao condutor Nuno Sarabando (nuno.sarabando@gmail.com, dono de um Audi S3 de matrícula AB-12-34 cuja inspeção anual obrigatória expira no dia 19 de Agosto de 2026). O objetivo é propor o serviço de "${upgradeName}". Sê muito profissional, simpático e usa o Português de Portugal (pt-PT). Faz uma ligação sutil às características de desportivismo ou comodidade que façam sentido para o carro.`;
+            const system = "És o Co-Pilot inteligente de apoio ao cliente da rede de centros de inspeção da Controlauto.";
+
+            try {
+                const response = await fetch(`${API_URL}?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: prompt }] }],
+                        systemInstruction: { parts: [{ text: system }] }
+                    })
+                });
+                const data = await response.json();
+                const pitch = data.candidates?.[0]?.content?.parts?.[0]?.text || "De momento, não foi possível estruturar o argumento.";
+                aiOutput.innerHTML = `"${pitch.trim()}"`;
+            } catch (error) {
+                aiOutput.innerHTML = "Instabilidade na ligação ao motor de apoio à decisão Controlauto IA.";
+            }
+        }
+    </script>
+</body>
+</html>
