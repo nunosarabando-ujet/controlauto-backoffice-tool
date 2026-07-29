@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Controlauto | Painel de Agente Backoffice</title>
+    <title>IPO Segura | Painel de Agente Backoffice</title>
     
     <!-- Lucide Icons para aspeto moderno e limpo -->
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -12,10 +12,11 @@
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
         
         :root {
-            --primary: #f05a1f; /* Laranja Oficial Controlauto */
-            --primary-hover: #d14210;
-            --primary-light: #fff3eb;
-            --bg-body: #f8fafc;
+            --primary: #028090; /* Teal Aquamarino da IPO Segura */
+            --primary-hover: #05668d;
+            --primary-light: #e0f2f1;
+            --secondary: #0f4c81; /* Azul Safira */
+            --bg-body: #f4f7f6;
             --white: #ffffff;
             --slate-50: #f8fafc;
             --slate-100: #e2e8f0;
@@ -23,14 +24,14 @@
             --slate-500: #64748b;
             --slate-700: #334155;
             --slate-900: #0f172a;
-            --dark-gray: #111115; /* Escuros modernos */
+            --dark-gray: #081c24; /* Escuros profundos */
             --green: #10b981;
             --green-light: #ecfdf5;
             --red: #ef4444;
             --red-light: #fef2f2;
             --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
             --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-            --shadow-lg: 0 10px 15px -3px rgba(240, 90, 31, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 10px 15px -3px rgba(2, 128, 144, 0.15), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
         }
 
         /* --- RESET & SCROLLBAR --- */
@@ -84,7 +85,7 @@
         .avatar {
             width: 72px;
             height: 72px;
-            background: linear-gradient(135deg, var(--primary) 0%, var(--dark-gray) 100%);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
             color: var(--white);
             border-radius: 50%;
             display: flex;
@@ -93,7 +94,7 @@
             margin: 0 auto 12px;
             font-size: 28px;
             font-weight: 800;
-            box-shadow: 0 4px 10px rgba(240, 90, 31, 0.3);
+            box-shadow: 0 4px 10px rgba(2, 128, 144, 0.3);
         }
 
         .customer-name { 
@@ -109,6 +110,19 @@
             font-weight: 600;
             margin-top: 2px;
             word-break: break-all;
+        }
+
+        .loyalty-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 3px 8px;
+            border-radius: 99px;
+            font-size: 10px;
+            font-weight: 800;
+            margin-top: 8px;
         }
 
         /* --- CAR CARD --- */
@@ -188,7 +202,7 @@
         .tag-active { 
             background: var(--primary-light); 
             color: var(--primary); 
-            border-color: #fca5a5;
+            border-color: #80cbd3;
         }
 
         .alert-urgent {
@@ -218,7 +232,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: linear-gradient(90deg, var(--dark-gray) 0%, #1e1e24 100%);
+            background: linear-gradient(90deg, var(--dark-gray) 0%, var(--secondary) 100%);
             color: var(--white);
             padding: 16px 24px;
             border-radius: 16px;
@@ -236,7 +250,7 @@
         }
 
         .banner-title span {
-            color: var(--primary);
+            color: #00b4d8;
         }
 
         .section-header {
@@ -390,7 +404,7 @@
             margin-bottom: 12px; 
             font-weight: 800; 
             font-size: 12px; 
-            color: var(--primary-light); 
+            color: #00b4d8; 
             text-transform: uppercase;
             letter-spacing: 0.05em;
         }
@@ -420,7 +434,7 @@
             <h2 class="customer-name">Nuno Sarabando</h2>
             <div class="customer-email">nuno.sarabando@gmail.com</div>
             <div class="loyalty-badge">
-                <i data-lucide="award" style="width: 12px; height: 12px;"></i> Condutor Seguro Gold
+                <i data-lucide="shield-check" style="width: 12px; height: 12px;"></i> Condutor Seguro Gold
             </div>
         </div>
 
@@ -472,8 +486,8 @@
         <!-- Header Banner -->
         <div class="header-banner">
             <div class="banner-title">
-                <i data-lucide="check-square"></i>
-                <span>Controlauto</span> // Backoffice Agent Portal
+                <i data-lucide="shield-check"></i>
+                <span>IPO Segura</span> // Backoffice Agent Portal
             </div>
             <div style="font-size: 11px; font-weight: 700; opacity: 0.8;">
                 UJET Session ID: 9028472
@@ -510,7 +524,7 @@
                         <td>IPO/2024/29841</td>
                         <td>Periódica Obrigatória</td>
                         <td>19/08/2024</td>
-                        <td>Gafanha da Nazaré</td>
+                        <td>Loures</td>
                         <td>1 Defeito (Leve)</td>
                         <td><div class="status-approved"><i data-lucide="check-circle" style="width: 14px; height: 14px;"></i> Aprovado</div></td>
                     </tr>
@@ -518,7 +532,7 @@
                         <td>IPO/2023/18402</td>
                         <td>Periódica Obrigatória</td>
                         <td>19/08/2023</td>
-                        <td>Esgueira, Aveiro</td>
+                        <td>Loures</td>
                         <td>0 Defeitos</td>
                         <td><div class="status-approved"><i data-lucide="check-circle" style="width: 14px; height: 14px;"></i> Aprovado</div></td>
                     </tr>
@@ -536,11 +550,11 @@
                 <div class="product-top-row">
                     <div class="product-icon" style="background: var(--primary-light); color: var(--primary);"><i data-lucide="wrench"></i></div>
                     <div>
-                        <h4 class="product-name">Check-up Facultativo</h4>
+                        <h4 class="product-name">Check-up Preventivo</h4>
                         <p class="product-price">37,47 € / Diagnóstico</p>
                     </div>
                 </div>
-                <button class="btn-upgrade" onclick="generateSalesPitch('Check-up Facultativo Pre-IPO')">
+                <button class="btn-upgrade" onclick="generateSalesPitch('Check-up Preventivo Pre-IPO')">
                     <i data-lucide="sparkles" style="width: 12px; height: 12px;"></i> Sugerir Diagnóstico
                 </button>
             </div>
@@ -549,11 +563,11 @@
                 <div class="product-top-row">
                     <div class="product-icon" style="background: var(--green-light); color: var(--green);"><i data-lucide="clock"></i></div>
                     <div>
-                        <h4 class="product-name">Marcação Fast Lane</h4>
+                        <h4 class="product-name">Marcação Prioritária</h4>
                         <p class="product-price">Grátis / Reserva Online</p>
                     </div>
                 </div>
-                <button class="btn-upgrade" onclick="generateSalesPitch('Marcação Sem Filas (Fast Lane)')">
+                <button class="btn-upgrade" onclick="generateSalesPitch('Marcação Prioritária (Sem Filas)')">
                     <i data-lucide="sparkles" style="width: 12px; height: 12px;"></i> Sugerir Prioridade
                 </button>
             </div>
@@ -575,7 +589,7 @@
         <!-- ASSISTENTE DE IA DE APOIO AO AGENTE (Sales pitch output) -->
         <div id="ai-section" class="ai-assist hidden">
             <div class="ai-assist-header">
-                <i data-lucide="bot" style="width:16px; height:16px;"></i> Assistente de Venda Co-Pilot // Controlauto IA
+                <i data-lucide="bot" style="width:16px; height:16px;"></i> Assistente de Venda Co-Pilot // IPO Segura IA
             </div>
             <div id="ai-output">
                 A analisar o histórico do veículo e a preparar o argumento ideal...
@@ -599,9 +613,9 @@
             aiSection.classList.remove('hidden');
             aiOutput.innerHTML = `A estruturar a melhor abordagem para o cliente <strong>Nuno Sarabando</strong> sobre o serviço <strong>${upgradeName}</strong>...`;
             
-            // Prompt detalhado e contextualizado com o Audi S3 e a data limite de IPO
-            const prompt = `Cria um argumento de venda extremamente curto (máximo de 2 frases) para um agente humano de apoio ao cliente ler diretamente ao condutor Nuno Sarabando (nuno.sarabando@gmail.com, dono de um Audi S3 de matrícula AB-12-34 cuja inspeção anual obrigatória expira no dia 19 de Agosto de 2026). O objetivo é propor o serviço de "${upgradeName}". Sê muito profissional, simpático e usa o Português de Portugal (pt-PT). Faz uma ligação sutil às características de desportivismo ou comodidade que façam sentido para o carro.`;
-            const system = "És o Co-Pilot inteligente de apoio ao cliente da rede de centros de inspeção da Controlauto.";
+            // Prompt detalhado e contextualizado com a marca IPO Segura, Audi S3 e a data limite de IPO
+            const prompt = `Cria um argumento de venda extremamente curto (máximo de 2 frases) para um agente humano de apoio ao cliente ler diretamente ao condutor Nuno Sarabando (nuno.sarabando@gmail.com, dono de um Audi S3 de matrícula AB-12-34 cuja inspeção anual obrigatória na 'IPO Segura' expira no dia 19 de Agosto de 2026). O objetivo é propor o serviço de "${upgradeName}". Sê muito profissional, simpático e usa o Português de Portugal (pt-PT). Faz uma ligação sutil às características de desportivismo ou comodidade que façam sentido para o carro.`;
+            const system = "És o Co-Pilot inteligente de apoio ao cliente da rede de centros de inspeção da IPO Segura.";
 
             try {
                 const response = await fetch(`${API_URL}?key=${apiKey}`, {
@@ -616,7 +630,7 @@
                 const pitch = data.candidates?.[0]?.content?.parts?.[0]?.text || "De momento, não foi possível estruturar o argumento.";
                 aiOutput.innerHTML = `"${pitch.trim()}"`;
             } catch (error) {
-                aiOutput.innerHTML = "Instabilidade na ligação ao motor de apoio à decisão Controlauto IA.";
+                aiOutput.innerHTML = "Instabilidade na ligação ao motor de apoio à decisão IPO Segura IA.";
             }
         }
     </script>
