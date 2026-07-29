@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IPO Segura | Painel de Agente Backoffice</title>
+    <title>Cartifique Auto | Painel de Agente Backoffice</title>
     
     <!-- Lucide Icons para aspeto moderno e limpo -->
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -12,7 +12,7 @@
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
         
         :root {
-            --primary: #028090; /* Teal Aquamarino da IPO Segura */
+            --primary: #028090; /* Teal Aquamarino da Cartifique Auto */
             --primary-hover: #05668d;
             --primary-light: #e0f2f1;
             --secondary: #0f4c81; /* Azul Safira */
@@ -487,7 +487,7 @@
         <div class="header-banner">
             <div class="banner-title">
                 <i data-lucide="shield-check"></i>
-                <span>IPO Segura</span> // Backoffice Agent Portal
+                <span>Cartifique Auto</span> // Backoffice Agent Portal
             </div>
             <div style="font-size: 11px; font-weight: 700; opacity: 0.8;">
                 UJET Session ID: 9028472
@@ -513,7 +513,7 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <td>IPO/2025/30491</td>
+                        <td>INSP/2025/30491</td>
                         <td>Periódica Obrigatória</td>
                         <td>19/08/2025</td>
                         <td>Loures</td>
@@ -521,7 +521,7 @@
                         <td><div class="status-approved"><i data-lucide="check-circle" style="width: 14px; height: 14px;"></i> Aprovado</div></td>
                     </tr>
                     <tr>
-                        <td>IPO/2024/29841</td>
+                        <td>INSP/2024/29841</td>
                         <td>Periódica Obrigatória</td>
                         <td>19/08/2024</td>
                         <td>Loures</td>
@@ -529,7 +529,7 @@
                         <td><div class="status-approved"><i data-lucide="check-circle" style="width: 14px; height: 14px;"></i> Aprovado</div></td>
                     </tr>
                     <tr>
-                        <td>IPO/2023/18402</td>
+                        <td>INSP/2023/18402</td>
                         <td>Periódica Obrigatória</td>
                         <td>19/08/2023</td>
                         <td>Loures</td>
@@ -554,7 +554,7 @@
                         <p class="product-price">37,47 € / Diagnóstico</p>
                     </div>
                 </div>
-                <button class="btn-upgrade" onclick="generateSalesPitch('Check-up Preventivo Pre-IPO')">
+                <button class="btn-upgrade" onclick="generateSalesPitch('Check-up Preventivo Pré-IPO')">
                     <i data-lucide="sparkles" style="width: 12px; height: 12px;"></i> Sugerir Diagnóstico
                 </button>
             </div>
@@ -589,7 +589,7 @@
         <!-- ASSISTENTE DE IA DE APOIO AO AGENTE (Sales pitch output) -->
         <div id="ai-section" class="ai-assist hidden">
             <div class="ai-assist-header">
-                <i data-lucide="bot" style="width:16px; height:16px;"></i> Assistente de Venda Co-Pilot // IPO Segura IA
+                <i data-lucide="bot" style="width:16px; height:16px;"></i> Assistente de Venda Co-Pilot // Cartifique Auto IA
             </div>
             <div id="ai-output">
                 A analisar o histórico do veículo e a preparar o argumento ideal...
@@ -613,9 +613,9 @@
             aiSection.classList.remove('hidden');
             aiOutput.innerHTML = `A estruturar a melhor abordagem para o cliente <strong>Nuno Sarabando</strong> sobre o serviço <strong>${upgradeName}</strong>...`;
             
-            // Prompt detalhado e contextualizado com a marca IPO Segura, Audi S3 e a data limite de IPO
-            const prompt = `Cria um argumento de venda extremamente curto (máximo de 2 frases) para um agente humano de apoio ao cliente ler diretamente ao condutor Nuno Sarabando (nuno.sarabando@gmail.com, dono de um Audi S3 de matrícula AB-12-34 cuja inspeção anual obrigatória na 'IPO Segura' expira no dia 19 de Agosto de 2026). O objetivo é propor o serviço de "${upgradeName}". Sê muito profissional, simpático e usa o Português de Portugal (pt-PT). Faz uma ligação sutil às características de desportivismo ou comodidade que façam sentido para o carro.`;
-            const system = "És o Co-Pilot inteligente de apoio ao cliente da rede de centros de inspeção da IPO Segura.";
+            // Prompt detalhado e contextualizado com a marca Cartifique Auto, Audi S3 e a data limite de inspeção
+            const prompt = `Cria um argumento de venda extremamente curto (máximo de 2 frases) para um agente humano de apoio ao cliente ler diretamente ao condutor Nuno Sarabando (nuno.sarabando@gmail.com, dono de um Audi S3 de matrícula AB-12-34 cuja inspeção anual obrigatória no centro 'Cartifique Auto' expira no dia 19 de Agosto de 2026). O objetivo é propor o serviço de "${upgradeName}". Sê muito profissional, simpático e usa o Português de Portugal (pt-PT). Faz uma ligação sutil às características de desportivismo ou comodidade que façam sentido para o carro.`;
+            const system = "És o Co-Pilot inteligente de apoio ao cliente da rede de centros de inspeção da Cartifique Auto.";
 
             try {
                 const response = await fetch(`${API_URL}?key=${apiKey}`, {
@@ -630,7 +630,7 @@
                 const pitch = data.candidates?.[0]?.content?.parts?.[0]?.text || "De momento, não foi possível estruturar o argumento.";
                 aiOutput.innerHTML = `"${pitch.trim()}"`;
             } catch (error) {
-                aiOutput.innerHTML = "Instabilidade na ligação ao motor de apoio à decisão IPO Segura IA.";
+                aiOutput.innerHTML = "Instabilidade na ligação ao motor de apoio à decisão Cartifique Auto IA.";
             }
         }
     </script>
